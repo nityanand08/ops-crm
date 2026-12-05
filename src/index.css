@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Alabaster & Ink — Swiss Editorial SaaS System */
+    --background: 42 18% 96%;
+    --foreground: 30 8% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 8% 9%;
+
+    /* Obsidian Primary for crisp authority */
+    --primary: 24 8% 11%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 40 12% 91.5%;
+    --secondary-foreground: 30 8% 12%;
+
+    --muted: 40 12% 92.5%;
+    --muted-foreground: 32 6% 42%;
+
+    /* Signal Vermilion Accent */
+    --accent: 14 76% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 12% 86%;
+    --input: 38 12% 84%;
+    --ring: 14 76% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 40 18% 97.5%;
+    --sidebar-foreground: 30 8% 22%;
+    --sidebar-primary: 24 8% 11%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 40 14% 92%;
+    --sidebar-accent-foreground: 30 8% 9%;
+    --sidebar-border: 38 12% 87%;
+    --sidebar-ring: 14 76% 50%;
+
+    /* Editorial Signal Tokens */
+    --signal: 14 76% 50%;
+    --signal-soft: 14 76% 95%;
+    --pine: 152 54% 34%;
+    --ochre: 35 84% 44%;
+    --cobalt: 215 62% 42%;
+  }
+
+  .dark {
+    /* True Warm Carbon & Bone */
+    --background: 30 6% 6%;
+    --foreground: 40 15% 93%;
+
+    --card: 30 6% 9.5%;
+    --card-foreground: 40 15% 93%;
+
+    --popover: 30 6% 10%;
+    --popover-foreground: 40 15% 93%;
+
+    --primary: 40 18% 94%;
+    --primary-foreground: 30 6% 8%;
+
+    --secondary: 30 5% 15%;
+    --secondary-foreground: 40 15% 92%;
+
+    --muted: 30 5% 14%;
+    --muted-foreground: 35 6% 58%;
+
+    --accent: 14 78% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 5% 18%;
+    --input: 30 5% 20%;
+    --ring: 14 78% 58%;
+
+    --sidebar-background: 30 6% 7.5%;
+    --sidebar-foreground: 40 10% 80%;
+    --sidebar-primary: 40 18% 94%;
+    --sidebar-primary-foreground: 30 6% 8%;
+    --sidebar-accent: 30 5% 13.5%;
+    --sidebar-accent-foreground: 40 15% 94%;
+    --sidebar-border: 30 5% 16%;
+    --sidebar-ring: 14 78% 58%;
+
+    --signal: 14 78% 58%;
+    --signal-soft: 14 40% 15%;
+    --pine: 152 52% 48%;
+    --ochre: 38 86% 56%;
+    --cobalt: 212 72% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-signal {
+    color: hsl(var(--signal));
+  }
+
+  .bg-signal {
+    background-color: hsl(var(--signal));
+  }
+
+  .bg-signal-soft {
+    background-color: hsl(var(--signal-soft));
+  }
+
+  .border-signal {
+    border-color: hsl(var(--signal));
+  }
+
+  /* Crisp architectural card — hairline borders, zero heavy shadows */
+  .v22-card {
+    @apply bg-card text-card-foreground rounded-xl border border-border/90 shadow-[0_1px_1px_rgba(0,0,0,0.03)] transition-[border-color,transform,box-shadow] duration-300;
+  }
+
+  .v22-card-hover {
+    @apply v22-card hover:border-foreground/25 hover:shadow-[0_10px_30px_-14px_rgba(20,20,19,0.14)] dark:hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.65)];
+  }
+
+  /* Subtle architectural blueprint grid */
+  .v22-grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.65) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.65) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .v22-dot-bg {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .v22-subtle-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .v22-subtle-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .v22-subtle-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  .v22-subtle-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-motion-node {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes v22FadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-v22-in {
+  animation: v22FadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
